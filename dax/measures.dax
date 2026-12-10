@@ -1,0 +1,36 @@
+// ============================================================================
+// Supply Chain Inventory & Lead-Time Performance - Core DAX Measures
+// ============================================================================
+
+OTIF % = 
+DIVIDE(
+    CALCULATE(
+        COUNTROWS(Fact_PurchaseOrders),
+        Fact_PurchaseOrders[Actual Receipt Date] <= Fact_PurchaseOrders[Promised Date],
+        Fact_PurchaseOrders[Qty Received] >= Fact_PurchaseOrders[Qty Ordered]
+    ),
+    COUNTROWS(Fact_PurchaseOrders),
+    0
+)
+
+Actual Lead Time (Days) = 
+AVERAGEX(
+    Fact_PurchaseOrders,
+    DATEDIFF(Fact_PurchaseOrders[Order Date], Fact_PurchaseOrders[Actual Receipt Date], DAY)
+)
+
+Lead Time Variance (Days) = 
+AVERAGEX(
+    Fact_PurchaseOrders,
+    DATEDIFF(Fact_PurchaseOrders[Promised Date], Fact_PurchaseOrders[Actual Receipt Date], DAY)
+)
+
+Total Spend = 
+SUMX(
+    Fact_PurchaseOrders,
+    Fact_PurchaseOrders[Qty Received] * Fact_PurchaseOrders[Unit Cost]
+)
+
+
+Drillthrough Page Title = 
+"Vendor Performance Deep-Dive: " & SELECTEDVALUE(Dim_Vendor[Vendor Name], "All Vendors")
