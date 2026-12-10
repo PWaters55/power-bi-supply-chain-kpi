@@ -56,10 +56,10 @@ The semantic model follows Power BI best practices with a central fact table fil
 ---
 
 ## Repository Contents
-* `Inventory_LeadTime_Dashboard.pbix` — Power BI Desktop report file (WIP).
+* `Inventory_LeadTime_Dashboard.pbix` — Power BI Desktop report file.
 * `data/` — Synthetic CSV datasets generated for modeling and testing.
 * `scripts/make_data.py` — Python script used to generate the synthetic ERP purchase order and master data tables.
-* `images/` — Dashboard and Star-Schema screenshots *(coming upon visual layout completion)*.
+* `images/` — Dashboard and Star-Schema screenshots.
 
 ---
 
